@@ -1,0 +1,180 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حزام لتحليل المياه الجوفية</title>
+<style>
+body {
+font-family: Arial;
+background:#eef3f5;
+margin:0;
+padding:15px;
+color:#173344;
+}
+header {
+background:#07516b;
+color:white;
+padding:22px;
+text-align:center;
+border-radius:12px;
+}
+h2 {color:#07516b;}
+.card {
+background:white;
+padding:16px;
+margin-top:15px;
+border-radius:12px;
+box-shadow:0 2px 7px #ccc;
+}
+input,select,button {
+width:100%;
+padding:12px;
+margin:7px 0;
+box-sizing:border-box;
+border:1px solid #bbb;
+border-radius:7px;
+font-size:16px;
+}
+button {
+background:#087b91;
+color:white;
+border:0;
+font-weight:bold;
+}
+.layer {
+background:#f1f5f5;
+padding:10px;
+margin:8px 0;
+border-radius:8px;
+}
+#preview {
+max-width:100%;
+margin-top:10px;
+}
+footer {
+text-align:center;
+padding:20px;
+color:#777;
+}
+@media print {
+button {display:none;}
+body {background:white;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>💧 حزام لتحليل المياه الجوفية</h1>
+<p>نظام تسجيل المواقع والآبار والطبقات الجيولوجية</p>
+</header>
+
+<div class="card">
+<h2>📍 بيانات الموقع</h2>
+
+<label>اسم الموقع</label>
+<input id="site" value="بئر حزام المسعدي">
+
+<label>خط العرض Latitude</label>
+<input id="lat" type="number" step="any"
+value="14.256084">
+
+<label>خط الطول Longitude</label>
+<input id="lon" type="number" step="any"
+value="44.769506">
+
+<label>عمق الحفر المستهدف (متر)</label>
+<input id="depth" type="number" value="100"
+min="1" max="500">
+
+<label>طبيعة الموقع</label>
+<select id="terrain">
+<option>وسط مرتفع</option>
+<option>منحدر</option>
+<option>وادي</option>
+<option>سهل</option>
+</select>
+</div>
+
+<div class="card">
+<h2>🪨 سجل الطبقات الجيولوجية</h2>
+<div id="layers"></div>
+<button onclick="addLayer()">+ إضافة طبقة جديدة</button>
+</div>
+
+<div class="card">
+<h2>🛰️ صورة الموقع الفضائية</h2>
+<input type="file" accept="image/*"
+onchange="showImage(event)">
+<img id="preview">
+</div>
+
+<div class="card">
+<h2>📋 التقرير الهندسي</h2>
+<button onclick="report()">إنشاء التقرير</button>
+<div id="result"></div>
+<button onclick="window.print()">🖨️ طباعة التقرير</button>
+</div>
+
+<footer>
+المهندس حزام المسعدي
+<br>
+نظام تسجيل وتحليل بيانات الآبار
+</footer>
+
+<script>
+let count=0;
+
+function addLayer(){
+count++;
+let d=document.createElement("div");
+d.className="layer";
+d.innerHTML=`
+<strong>الطبقة رقم ${count}</strong>
+<input type="number" placeholder="من عمق متر">
+<input type="number" placeholder="إلى عمق متر">
+<input placeholder="نوع الصخر أو الطبقة">
+<select>
+<option>جاف</option>
+<option>رطوبة محتملة</option>
+<option>ماء ملاحظ أثناء الحفر</option>
+<option>فواصل صخرية</option>
+</select>
+`;
+document.getElementById("layers").appendChild(d);
+}
+
+function showImage(e){
+let f=e.target.files[0];
+if(f){
+document.getElementById("preview").src=
+URL.createObjectURL(f);
+}
+}
+
+function report(){
+let site=document.getElementById("site").value;
+let lat=document.getElementById("lat").value;
+let lon=document.getElementById("lon").value;
+let depth=document.getElementById("depth").value;
+let terrain=document.getElementById("terrain").value;
+
+document.getElementById("result").innerHTML=`
+<h3>تقرير بيانات البئر</h3>
+<p>اسم الموقع: ${site}</p>
+<p>خط العرض: ${lat}</p>
+<p>خط الطول: ${lon}</p>
+<p>عمق الحفر المستهدف: ${depth} متر</p>
+<p>طبيعة الموقع: ${terrain}</p>
+<p>عدد الطبقات المسجلة: ${count}</p>
+<p>ملاحظة: البيانات المدخلة لا تمثل نتائج مسح جيوفيزيائي.</p>
+`;
+}
+
+addLayer();
+</script>
+</body>
+</html>
